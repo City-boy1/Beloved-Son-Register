@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beloved Son Cathedral – Sunday School Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════ HEADER ═══════════════════════ -->
+  <header class="site-header">
+    <div class="stained-glass-bar">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="header-inner">
+      <div class="header-emblem">✝</div>
+      <div class="header-text">
+        <p class="header-eyebrow">LIGHT HOUSE CHAPEL</p>
+        <h1 class="header-title">Beloved Son Cathedral</h1>
+        <p class="header-sub">Sunday School Register</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════ TABS ═══════════════════════ -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="register">📋 Register</button>
+    <button class="tab-btn" data-tab="daily">📅 Daily Summary</button>
+    <button class="tab-btn" data-tab="monthly">🗓️ Monthly</button>
+    <button class="tab-btn" data-tab="yearly">📊 Yearly</button>
+  </nav>
+
+  <!-- ═══════════════════════ MAIN ═══════════════════════ -->
+  <main class="main-content">
+
+    <!-- ══════════ TAB: REGISTER ══════════ -->
+    <div class="tab-pane active" id="tab-register">
+
+      <!-- STATS PANEL -->
+      <section class="stats-panel" id="stats-panel">
+        <div class="stat-card">
+          <span class="stat-number" id="stat-total">–</span>
+          <span class="stat-label">Total Children</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number male" id="stat-males">–</span>
+          <span class="stat-label">Boys</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number female" id="stat-females">–</span>
+          <span class="stat-label">Girls</span>
+        </div>
+      </section>
+
+      <!-- GENDER BREAKDOWN BAR -->
+      <section class="breakdown-section">
+        <h2 class="section-title">Gender Breakdown</h2>
+        <div class="breakdown-bar-wrap">
+          <div class="breakdown-bar" id="breakdown-bar">
+            <div class="bar-male" id="bar-male" style="width: 50%">
+              <span class="bar-label" id="label-male">50% Boys</span>
+            </div>
+            <div class="bar-female" id="bar-female" style="width: 50%">
+              <span class="bar-label" id="label-female">50% Girls</span>
+            </div>
+          </div>
+        </div>
+        <div class="breakdown-legend">
+          <span class="legend-dot male"></span><span>Boys</span>
+          <span class="legend-dot female"></span><span>Girls</span>
+        </div>
+      </section>
+
+      <!-- DATE PICKER -->
+      <section class="date-section">
+        <label class="date-label" for="attendance-date">📅 Attendance Date:</label>
+        <input type="date" id="attendance-date" class="date-input" />
+        <button class="btn btn-save" id="save-attendance-btn">Save Attendance</button>
+      </section>
+
+      <!-- ADD MEMBER FORM -->
+      <section class="add-section">
+        <button class="btn btn-primary toggle-form-btn" id="toggle-form-btn" onclick="toggleForm()">
+          + Add New Child
+        </button>
+        <div class="add-form-wrap" id="add-form-wrap" style="display:none">
+          <h2 class="form-title">Add New Child</h2>
+          <form id="add-form" onsubmit="addMember(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="f-name">Child's Name</label>
+                <input type="text" id="f-name" placeholder="e.g. Abena Mensah" required />
+              </div>
+              <div class="form-group">
+                <label for="f-age">Age</label>
+                <input type="number" id="f-age" min="1" max="18" placeholder="e.g. 8" required />
+              </div>
+              <div class="form-group">
+                <label for="f-gender">Gender</label>
+                <select id="f-gender" required>
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="f-guardian">Guardian's Name <span class="optional-tag">optional</span></label>
+                <input type="text" id="f-guardian" placeholder="e.g. Kwame Mensah" />
+              </div>
+              <div class="form-group">
+                <label for="f-phone">Guardian's Number <span class="optional-tag">optional</span></label>
+                <input type="tel" id="f-phone" placeholder="e.g. 0244123456" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Child</button>
+              <button type="button" class="btn btn-ghost" onclick="toggleForm()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- MEMBERS TABLE -->
+      <section class="members-section">
+        <h2 class="section-title">Children's Register
+          <span class="member-count-badge" id="member-count-badge">0</span>
+        </h2>
+        <div class="table-wrap">
+          <table class="members-table" id="members-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Child's Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Guardian</th>
+                <th>Phone</th>
+                <th>Attendance</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="members-tbody">
+              <tr id="empty-row">
+                <td colspan="8" class="empty-state">
+                  <div class="empty-icon">👦👧</div>
+                  <p>No children registered yet.</p>
+                  <p>Click <strong>"+ Add New Child"</strong> to get started.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /tab-register -->
+
+    <!-- ══════════ TAB: DAILY SUMMARY ══════════ -->
+    <div class="tab-pane" id="tab-daily">
+      <section class="analytics-section">
+        <h2 class="section-title">Daily Attendance Summary</h2>
+
+        <div class="analytics-controls">
+          <label class="date-label" for="daily-date">Select Date:</label>
+          <input type="date" id="daily-date" class="date-input" />
+          <button class="btn btn-save" onclick="loadDailySummary()">View</button>
+        </div>
+
+        <div id="daily-summary-content">
+          <p class="placeholder-text">Select a date and click View.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ TAB: MONTHLY ══════════ -->
+    <div class="tab-pane" id="tab-monthly">
+      <section class="analytics-section">
+        <h2 class="section-title">Monthly Attendance Overview</h2>
+
+        <div class="analytics-controls">
+          <label class="date-label" for="monthly-month">Select Month:</label>
+          <input type="month" id="monthly-month" class="date-input" />
+          <button class="btn btn-save" onclick="loadMonthly()">View</button>
+        </div>
+
+        <div id="monthly-content" class="table-scroll">
+          <p class="placeholder-text">Select a month and click View.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ TAB: YEARLY ══════════ -->
+    <div class="tab-pane" id="tab-yearly">
+      <section class="analytics-section">
+        <h2 class="section-title">Yearly Attendance Report</h2>
+
+        <div class="analytics-controls">
+          <label class="date-label" for="yearly-year">Select Year:</label>
+          <select id="yearly-year" class="date-input"></select>
+          <button class="btn btn-save" onclick="loadYearly()">View</button>
+        </div>
+
+        <div id="yearly-content" class="table-scroll">
+          <p class="placeholder-text">Select a year and click View.</p>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+  <footer class="site-footer">
+    <p>✝ Light House Chapel · Beloved Son Cathedral · Sunday School</p>
+    <p class="footer-sub">Attendance Register — <span id="footer-year"></span></p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CHILD HISTORY MODAL -->
+  <div class="modal-overlay" id="history-modal-overlay" onclick="closeHistoryModal()">
+    <div class="modal modal-wide" onclick="event.stopPropagation()">
+      <h3 class="modal-title" id="history-modal-title">Attendance History</h3>
+      <div id="history-modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeHistoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-icon">⚠️</div>
+      <h3 class="modal-title">Remove Child?</h3>
+      <p class="modal-body" id="modal-body">This will permanently remove this child from the register.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirm-delete-btn">Yes, Remove</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MEMBER MODAL -->
+  <div class="modal-overlay" id="edit-modal-overlay" onclick="closeEditModal()">
+    <div class="modal modal-wide" onclick="event.stopPropagation()">
+      <h3 class="modal-title">✏️ Edit Child</h3>
+      <form id="edit-form" onsubmit="submitEdit(event)">
+        <input type="hidden" id="edit-id" />
+        <div class="form-grid" style="text-align:left">
+          <div class="form-group">
+            <label for="edit-name">Child's Name</label>
+            <input type="text" id="edit-name" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-age">Age</label>
+            <input type="number" id="edit-age" min="1" max="18" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-gender">Gender</label>
+            <select id="edit-gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-guardian">Guardian's Name <span class="optional-tag">optional</span></label>
+            <input type="text" id="edit-guardian" placeholder="e.g. Kwame Mensah" />
+          </div>
+          <div class="form-group">
+            <label for="edit-phone">Guardian's Number <span class="optional-tag">optional</span></label>
+            <input type="tel" id="edit-phone" placeholder="e.g. 0244123456" />
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:1.2rem">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
